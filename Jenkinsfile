@@ -67,6 +67,14 @@ pipeline {
                 }
             }
         }
+        stage('After Run') {
+            steps {
+                script {
+                    runCommand('docker ps --filter name=burger-petclinic')
+                }
+                echo 'Run zakonczony. Jenkins wykonuje kolejny etap.'
+            }
+        }
     }
     post {
         always {
