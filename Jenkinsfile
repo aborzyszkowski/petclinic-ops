@@ -46,6 +46,7 @@ pipeline {
                             sh 'sh ./mvnw -B "-Dtest=!PostgresIntegrationTests,!MySqlIntegrationTests" clean package'
                         } else {
                             bat 'mvnw.cmd -B "-Dtest=!PostgresIntegrationTests,!MySqlIntegrationTests" clean package'
+                        }
                     }
                 }
             }
