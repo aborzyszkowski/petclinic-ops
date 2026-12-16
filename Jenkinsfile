@@ -92,8 +92,8 @@ pipeline {
             }
         }
         stage('Proxy') {
-            dir ("./petclinic-ops/nginx") {
-                steps {
+            steps {
+                dir ("./petclinic-ops/nginx") {
                     script {
                         def proxyImage = "burger-proxy:${env.BUILD_NUMBER}"
                         docker.build(proxyImage, 'nginx')
