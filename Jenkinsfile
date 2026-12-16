@@ -46,10 +46,18 @@ pipeline {
                             sh 'sh ./mvnw -B "-Dtest=!PostgresIntegrationTests,!MySqlIntegrationTests" clean package'
                         } else {
                             bat 'mvnw.cmd -B "-Dtest=!PostgresIntegrationTests,!MySqlIntegrationTests" clean package'
-                        }
                     }
                 }
             }
+        }
+        stage('Image') {
+            steps {
+                script {
+                    docker.build(env.DOCKER_IMAGE)
+                    echo "Obraz Petclinic: ${env.DOCKER_IMAGE}"
+                }
+            }
+        }
             post {
                 always {
                     junit testResults: 'app/target/surefire-reports/*.xml', allowEmptyResults: true
