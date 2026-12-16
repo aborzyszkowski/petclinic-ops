@@ -92,7 +92,7 @@ pipeline {
             }
         }
         stage('Proxy') {
-            dir ("\petclinic-ops\nginx") {
+            dir ("./petclinic-ops/nginx") {
                 steps {
                     script {
                         def proxyImage = "burger-proxy:${env.BUILD_NUMBER}"
